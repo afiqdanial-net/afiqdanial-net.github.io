@@ -204,6 +204,34 @@
   ],
   "additionalProjects": [
     {
+      "title": "ServiceDesk Plus Ticket Auto-Response",
+      "status": "In Production / Internal Tool",
+      "description": "A PowerShell automation for an on-premises ManageEngine ServiceDesk Plus server that picks up every new Open ticket for the Technical Support and Network Support groups, posts a team-specific pickup note as the first response, and moves the ticket to In Progress.",
+      "points": [
+        "Polls the ServiceDesk Plus REST API (v3) every 30 seconds through Windows Task Scheduler, filtering tickets by status and support group",
+        "Never posts twice: tickets are recorded only after a successful note, failed tickets retry on the next run, and the first run records the existing backlog without posting",
+        "API key stored DPAPI-encrypted for the Windows user that runs the task, never in the script",
+        "Dry-run and single-ticket test modes, and a timestamped log of every action and error",
+        "Handled over 220 new tickets automatically in its first two weeks in production"
+      ],
+      "link": "",
+      "linkLabel": ""
+    },
+    {
+      "title": "RefreshWatch",
+      "status": "Chrome Extension",
+      "description": "A Chrome extension (Manifest V3) that auto-refreshes tabs on a timer and watches each page for keywords, sounding an alert and showing a desktop notification when a keyword appears or disappears.",
+      "points": [
+        "Fixed, random or custom refresh intervals per tab, with hard refresh and stop-when-found options",
+        "Keyword matching by contains, whole word or regex, with any/all logic and appear/disappear triggers",
+        "Alert sound from a built-in beep, an uploaded file (stored in IndexedDB) or a URL, played through an offscreen document",
+        "Designed around Manifest V3 service-worker limits: countdowns run in the page, with a chrome.alarms backup for throttled background tabs",
+        "No accounts, backend or analytics; settings export and import as JSON"
+      ],
+      "link": "",
+      "linkLabel": ""
+    },
+    {
       "title": "Dengar-Kata Quest",
       "status": "Educational Game / In Development",
       "description": "A suite of offline 3D listening-and-speaking games for Year 2 Bahasa Melayu pupils, with four 3D worlds (one per question type: Soalan, Suruhan, Permintaan, Pesanan) and ten healthy-eating arcade mini-games.",
@@ -213,6 +241,20 @@
         "Spoken prompts using text-to-speech and the teacher's own voice recordings, plus camera hand-tracking controls with MediaPipe",
         "Node.js (Express) + SQLite backend recording player names, scores and every answer, with a teacher admin page and Nginx/systemd configs for server deployment",
         "Each game packaged as a single self-contained HTML file by a custom Node.js build script, so it runs offline on school PCs"
+      ],
+      "link": "",
+      "linkLabel": ""
+    },
+    {
+      "title": "Snek Quest: Kereta Snek Sihat",
+      "status": "Educational Game / In Development",
+      "description": "A side-scrolling train game for Year 3 Bahasa Melayu pupils, including dyslexic readers, that teaches main and supporting ideas (idea utama and idea sampingan) through a healthy-snacks theme across three routes.",
+      "points": [
+        "Built in plain HTML, CSS and vanilla JavaScript with no framework or build step, including a layered parallax train engine",
+        "Reading support for dyslexic learners: teacher voice recordings with a text-to-speech fallback, word highlighting, syllable splits and three hint levels",
+        "Plays with mouse, touch, keyboard or a MediaPipe camera hand cursor",
+        "Teacher view with per-station results and skills for each learning standard, plus a printable certificate",
+        "Calm mode that respects reduced-motion settings; tested start to finish in headless Chrome with mouse, touch and keyboard"
       ],
       "link": "",
       "linkLabel": ""
