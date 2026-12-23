@@ -290,9 +290,9 @@
       "status": "Live",
       "description": "This very site — designed and built from scratch, including resume content integration and automated resume editing via the Canva API. Deployed live on GitHub Pages.",
       "points": [
-        "Responsive static site with plain HTML/CSS/JS — no build process",
+        "Responsive static site with HTML, CSS, JavaScript and a Three.js 3D scene — no build process",
         "Content driven by a separate content.json for easy edits",
-        "Light and dark themes that follow the system setting, with a manual toggle",
+        "A 3D scene drawn entirely in code that lowers its quality on slower devices, with a reduce-motion switch and a plain page for browsers without WebGL",
         "Deployed on GitHub Pages with automatic redeploy on every push"
       ],
       "link": "https://github.com/afiqdanial-net/afiqdanial-net.github.io",
