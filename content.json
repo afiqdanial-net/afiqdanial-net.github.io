@@ -24,10 +24,11 @@
     "linkedin": "https://www.linkedin.com/in/afiq-danialll",
     "github": "https://github.com/afiqdanial-net",
     "photo": "",
-    "summary": "Experienced in technical support with a strong foundation in IT troubleshooting and computer systems. Skilled in diagnosing hardware and software issues, providing user support, and maintaining system functionality in a fast-paced environment. Proactive approach to learning and adapting in real-world IT settings, with a commitment to continuous skill development and professional growth."
+    "headline": "I keep a live hospital campus network and its servers running, where downtime directly affects clinical operations.",
+    "summary": "I look after the switches, servers, storage and backups behind it. I started on the support desk in 2024 and moved up to running the infrastructure."
   },
   "currentRole": {
-    "heading": "What I Do Day-to-Day",
+    "heading": "What I run",
     "company": "Cutting Edge Technology",
     "period": "Nov 2025 – Present",
     "intro": "I keep a live hospital campus network and its server infrastructure running — where downtime directly affects clinical operations.",
@@ -59,17 +60,17 @@
     {
       "category": "Infrastructure",
       "icon": "server",
-      "items": ["VMware ESXi", "vCenter", "Windows Server", "Proxmox VE", "Ubuntu Server"]
+      "items": ["VMware vSphere/ESXi", "VMware vCenter 7.x", "Windows Server", "Proxmox VE", "Ubuntu Server"]
     },
     {
       "category": "Networking",
       "icon": "network",
-      "items": ["Cisco", "Sangfor SSL VPN", "VLAN", "Server Policies", "DHCP", "DNS", "Core Switch Management"]
+      "items": ["Cisco Catalyst Switches", "Layer-3 Campus Network", "Sangfor SSL VPN", "VLAN", "Server Policies", "DHCP", "DNS", "Core Switch Management"]
     },
     {
       "category": "Backup & Storage",
       "icon": "storage",
-      "items": ["Veeam", "Synology NAS", "NAS/SAN Storage"]
+      "items": ["Veeam", "Synology NAS", "NAS/SAN Storage", "HPE Alletra 6000", "HPE SCM Plugin"]
     },
     {
       "category": "Scripting",
@@ -130,8 +131,10 @@
   "projects": [
     {
       "title": "Hospital Campus Network — Layer-3 Switch Deployments",
+      "layout": "feature",
       "tag": "Networking",
       "description": "Deployed and configured multiple switches across a live hospital campus network with multi-VLAN segmentation for Admin, User, and Management traffic — zero-downtime production deployments.",
+      "result": "Admin, User and Management traffic separated, with zero-downtime production deployment.",
       "points": [
         "Implemented DHCP relay, inter-VLAN routing, and static routing",
         "Hardened the edge with Port Security (MAC sticky, shutdown), BPDU Guard, PortFast Edge, and DHCP Snooping with trusted trunks",
@@ -141,8 +144,10 @@
     },
     {
       "title": "HPE Alletra 6000 × VMware vCenter 7 Integration",
+      "layout": "feature",
       "tag": "Storage & Virtualization",
       "description": "Integrated HPE Alletra 6000 storage into VMware vCenter 7 for the hospital's virtualized infrastructure supporting clinical systems.",
+      "result": "Snapshot and replication protection validated on production volumes.",
       "points": [
         "Diagnosed datastore protection alerts and aligned volume collection policies",
         "Validated snapshot and replication protection policies for data resiliency on production volumes",
@@ -151,7 +156,24 @@
       "tech": ["HPE Alletra 6000", "VMware vCenter 7.x", "vSphere/ESXi", "HPE SCM Plugin"]
     },
     {
+      "title": "ServiceDesk Plus Ticket Auto-Response",
+      "layout": "band",
+      "tag": "In Production / Internal Tool",
+      "figure": "220+",
+      "figureLabel": "new tickets handled automatically in its first two weeks in production",
+      "steps": ["New ticket opens", "Pickup note posted", "Moved to In Progress"],
+      "description": "A PowerShell automation for an on-premises ManageEngine ServiceDesk Plus server that picks up every new Open ticket for the Technical Support and Network Support groups, posts a team-specific pickup note as the first response, and moves the ticket to In Progress.",
+      "points": [
+        "Polls the ServiceDesk Plus REST API (v3) every 30 seconds through Windows Task Scheduler, filtering tickets by status and support group",
+        "Never posts twice: tickets are recorded only after a successful note, failed tickets retry on the next run, and the first run records the existing backlog without posting",
+        "API key stored DPAPI-encrypted for the Windows user that runs the task, never in the script",
+        "Dry-run and single-ticket test modes, and a timestamped log of every action and error"
+      ],
+      "tech": ["PowerShell", "ServiceDesk Plus REST API", "Windows Task Scheduler", "DPAPI"]
+    },
+    {
       "title": "CET Internal Application Server (Proxmox Virtualization)",
+      "layout": "compact",
       "tag": "Virtualization",
       "description": "Company-owned server infrastructure hosting the PPM web application and other internal web apps used across the company.",
       "points": [
@@ -163,6 +185,7 @@
     },
     {
       "title": "Dedicated Vendor Server Setup",
+      "layout": "compact",
       "tag": "Server Administration",
       "description": "Set up and maintain a dedicated server for vendor use, handling initial configuration and ongoing administration.",
       "points": [
@@ -203,20 +226,6 @@
     }
   ],
   "additionalProjects": [
-    {
-      "title": "ServiceDesk Plus Ticket Auto-Response",
-      "status": "In Production / Internal Tool",
-      "description": "A PowerShell automation for an on-premises ManageEngine ServiceDesk Plus server that picks up every new Open ticket for the Technical Support and Network Support groups, posts a team-specific pickup note as the first response, and moves the ticket to In Progress.",
-      "points": [
-        "Polls the ServiceDesk Plus REST API (v3) every 30 seconds through Windows Task Scheduler, filtering tickets by status and support group",
-        "Never posts twice: tickets are recorded only after a successful note, failed tickets retry on the next run, and the first run records the existing backlog without posting",
-        "API key stored DPAPI-encrypted for the Windows user that runs the task, never in the script",
-        "Dry-run and single-ticket test modes, and a timestamped log of every action and error",
-        "Handled over 220 new tickets automatically in its first two weeks in production"
-      ],
-      "link": "",
-      "linkLabel": ""
-    },
     {
       "title": "RefreshWatch",
       "status": "Chrome Extension",
@@ -283,7 +292,7 @@
       "points": [
         "Responsive static site with plain HTML/CSS/JS — no build process",
         "Content driven by a separate content.json for easy edits",
-        "Dark/light mode toggle with a dark technical aesthetic",
+        "Light and dark themes that follow the system setting, with a manual toggle",
         "Deployed on GitHub Pages with automatic redeploy on every push"
       ],
       "link": "https://github.com/afiqdanial-net/afiqdanial-net.github.io",
@@ -314,6 +323,10 @@
     { "name": "Bahasa Melayu", "level": "Native" },
     { "name": "English", "level": "Excellent" }
   ],
+  "contact": {
+    "heading": "Need someone to keep critical infrastructure running?",
+    "line": "Open to opportunities in network engineering, server administration, and IT infrastructure."
+  },
   "resume": {
     "file": "resume.pdf"
   }

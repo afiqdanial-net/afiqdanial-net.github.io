@@ -1,243 +1,303 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Muhammad Afiq Danial — Network &amp; Server Engineer</title>
-  <meta name="description" content="Portfolio of Muhammad Afiq Danial Bin Ahmad, Network & Server Engineer based in Batu Caves, Selangor, Malaysia.">
-  <meta name="theme-color" content="#05070c">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖧</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Portfolio of Muhammad Afiq Danial Bin Ahmad, Network &amp; Server Engineer based in Batu Caves, Selangor, Malaysia.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://afiqdanial-net.github.io/">
+  <meta property="og:title" content="Afiq Danial, Network &amp; Server Engineer">
+  <meta property="og:description" content="I keep a live hospital campus network and its servers running, where downtime directly affects clinical operations.">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23ffd21f'/%3E%3Cpath d='M6 7h20v14h-5v4H11v-4H6z' fill='%2316181d'/%3E%3Cpath d='M11 7v5M14 7v5M18 7v5M21 7v5' stroke='%23ffd21f' stroke-width='2'/%3E%3C/svg%3E">
   <script>
-    // Apply saved theme + intro state before first paint (no flash).
+    // Set the theme before first paint: saved choice first, then the system setting.
     (function () {
-      try {
-        var t = localStorage.getItem("theme");
-        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
-        var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (!reduce && !sessionStorage.getItem("booted")) document.documentElement.classList.add("is-booting");
-      } catch (e) {}
+      var t;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+      document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#17191d" : "#ffffff";
     })();
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Boot intro (first visit per tab session; skipped for reduced motion) -->
-  <div class="boot" id="boot" aria-hidden="true">
-    <div class="boot-inner">
-      <pre class="boot-log mono" id="boot-log"></pre>
-      <div class="boot-bar"><span id="boot-bar"></span></div>
-      <p class="boot-pct mono"><span id="boot-pct">0</span>%</p>
-    </div>
-    <p class="boot-skip mono">click to skip</p>
-    <div class="boot-shutter boot-shutter-top"></div>
-    <div class="boot-shutter boot-shutter-bottom"></div>
-  </div>
-
-  <!-- Ambient layers -->
-  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"><span id="cursor-label"></span></div>
-  <canvas class="fx-canvas" id="fx-canvas" aria-hidden="true"></canvas>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-
-  <header class="site-header" id="site-header">
-    <nav class="nav container">
-      <a href="#top" class="nav-brand mono" id="nav-brand"><span class="brand-prompt">afiq@portfolio</span><span class="brand-sep">:~$</span><span class="brand-caret"></span></a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top">Afiq Danial</a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#run">What I run</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8z" fill="currentColor"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
-      <div class="nav-links" id="nav-links">
-        <a href="#about" data-nav>About</a>
-        <a href="#current-role" data-nav>Role</a>
-        <a href="#skills" data-nav>Skills</a>
-        <a href="#experience" data-nav>Experience</a>
-        <a href="#projects" data-nav>Projects</a>
-        <a href="#education" data-nav>Education</a>
-        <a href="#resume" data-nav>Resume</a>
-        <a href="#contact" class="nav-cta" data-nav>Contact</a>
-        <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        </button>
-      </div>
-    </nav>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
   </header>
 
-  <main id="top">
+  <main id="main" tabindex="-1">
 
-    <!-- Hero -->
-    <section class="hero" id="about">
-      <canvas class="hero-globe" id="hero-globe" aria-hidden="true"></canvas>
-      <div class="hero-vignette" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <p class="hero-eyebrow mono" id="hero-status"><span class="status-dot"></span> <span id="hero-eyebrow-text"></span></p>
-          <h1 class="hero-name" id="hero-name"></h1>
-          <p class="hero-title mono" id="hero-title-wrap"><span class="hero-title-prefix">&gt;</span> <span id="hero-title"></span><span class="type-caret"></span></p>
-          <p class="hero-summary" id="hero-summary"></p>
-          <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary" data-cursor="hello"><span>Get in Touch</span></a>
-            <a href="#" class="btn btn-ghost" id="hero-resume-btn" download data-cursor="pdf"><span>Download Resume</span></a>
-            <a href="#" class="btn btn-ghost" id="hero-github-btn" target="_blank" rel="noopener" data-cursor="open"><span>GitHub ↗</span></a>
-          </div>
-        </div>
-        <div class="hero-photo">
-          <div class="avatar-orbit">
-            <span class="orbit orbit-1"></span>
-            <span class="orbit orbit-2"></span>
-            <span class="orbit orbit-3"></span>
-            <div class="avatar" id="avatar" aria-label="Profile photo placeholder"></div>
-          </div>
-        </div>
+    <!-- Hero. The text is repeated in content.json (profile); script.js overwrites it from there. -->
+    <section class="hero" id="top" aria-labelledby="hero-name">
+      <div class="hero-text">
+        <h1><span id="hero-name">Afiq Danial</span> <span class="hero-title" id="hero-title">Network &amp; Server Engineer</span></h1>
+        <p class="hero-lead" id="hero-lead">I keep a live hospital campus network and its servers running, where downtime directly affects clinical operations.</p>
+        <p class="hero-support" id="hero-support">I look after the switches, servers, storage and backups behind it. I started on the support desk in 2024 and moved up to running the infrastructure.</p>
+        <p class="actions">
+          <a class="btn btn-solid" data-email href="mailto:afiq.ahmaddd@gmail.com">Email me</a>
+          <a class="btn btn-line" data-resume href="resume.pdf" download>Download resume</a>
+        </p>
+        <p class="hero-meta">
+          <span id="hero-location">Batu Caves, Selangor, Malaysia</span>
+          <a data-linkedin href="https://www.linkedin.com/in/afiq-danialll" target="_blank" rel="noopener">LinkedIn</a>
+          <a data-github href="https://github.com/afiqdanial-net" target="_blank" rel="noopener">GitHub</a>
+        </p>
       </div>
-      <a href="#current-role" class="scroll-cue mono" aria-label="Scroll down"><span>scroll</span><i></i></a>
+
+      <!-- Rack: 1U = 42 units high, 19 inches = 456 units wide (true 1:10.86 proportion). -->
+      <svg class="rack" viewBox="0 0 730 748" preserveAspectRatio="xMidYMax meet" role="group" aria-labelledby="rack-title" aria-describedby="rack-desc">
+        <title id="rack-title">Equipment rack</title>
+        <desc id="rack-desc">Front view of a rack holding a Layer-3 switch, an SSL VPN appliance, two ESXi hosts, HPE Alletra storage and a backup NAS. Three patch cables leave the switch, labelled Admin, User and Management. Each unit links to its entry in What I run.</desc>
+        <defs>
+          <linearGradient id="g-dark" x2="0" y2="1"><stop stop-color="#3b414b"/><stop offset="1" stop-color="#292d34"/></linearGradient>
+          <linearGradient id="g-steel" x2="0" y2="1"><stop stop-color="#a9b0ba"/><stop offset="1" stop-color="#848b96"/></linearGradient>
+          <linearGradient id="g-pale" x2="0" y2="1"><stop stop-color="#e3e6ea"/><stop offset="1" stop-color="#bfc4cb"/></linearGradient>
+
+          <pattern id="p-ports" width="20" height="48" patternUnits="userSpaceOnUse">
+            <path d="M2 21V7h4V3h8v4h4v14zM2 27h16v14h-4v4H6v-4H2z" fill="#08090b" stroke="#666e7b"/>
+            <path d="M6 20v-5M8.7 20v-5M11.3 20v-5M14 20v-5M6 28v5M8.7 28v5M11.3 28v5M14 28v5" stroke="#c99b2e" stroke-width="1.2"/>
+          </pattern>
+          <pattern id="p-vent" width="9" height="8" patternUnits="userSpaceOnUse">
+            <path d="M2 4h5" stroke="#0c0d10" stroke-width="2.6" stroke-linecap="round"/>
+          </pattern>
+          <pattern id="p-holes" width="20" height="14" patternUnits="userSpaceOnUse">
+            <rect x="6.5" y="3.5" width="7" height="7" rx="1" fill="#07080a"/><path d="M6.5 11h7" stroke="#4d545f"/>
+          </pattern>
+          <pattern id="p-sff" width="22" height="62" patternUnits="userSpaceOnUse">
+            <rect x="1" y="1" width="20" height="60" rx="1.5" fill="#23262c" stroke="#0e0f12"/>
+            <path d="M2.5 59V2.5H19" fill="none" stroke="#59606c"/>
+            <path d="M6 8h10M6 13h10M6 18h10M6 23h10M6 28h10" stroke="#08090b" stroke-width="2.5"/>
+            <rect x="5" y="38" width="12" height="17" rx="1.5" fill="#3f4650"/><path d="M5.5 38.5h11" stroke="#8f97a3"/>
+          </pattern>
+          <pattern id="p-carrier" width="34" height="58" patternUnits="userSpaceOnUse">
+            <rect x="1" y="1" width="32" height="56" rx="2" fill="#454c57" stroke="#1b1d22"/>
+            <path d="M2.5 55V2.5H31" fill="none" stroke="#8b939f"/>
+            <rect x="7" y="7" width="20" height="24" rx="1" fill="#15171b"/>
+            <path d="M10 12h14M10 17h14M10 22h14M10 27h14" stroke="#59616d" stroke-width="1.5"/>
+            <rect x="7" y="37" width="20" height="14" rx="2" fill="#c3c8cf"/><path d="M11 44h12" stroke="#5b626d" stroke-width="2" stroke-linecap="round"/>
+          </pattern>
+          <pattern id="p-tray" width="56" height="35" patternUnits="userSpaceOnUse">
+            <rect x="1.5" y="1.5" width="53" height="32" rx="2" fill="#30353d" stroke="#08090a"/>
+            <path d="M3 32V3h50" fill="none" stroke="#747c88"/>
+            <path d="M9 11h26M9 17h26M9 23h26" stroke="#0c0d10" stroke-width="3" stroke-dasharray="6 3"/>
+            <rect x="41" y="8" width="8" height="19" rx="2" fill="#7b838f"/><path d="M42 9.5h6" stroke="#c3c8cf"/>
+          </pattern>
+
+          <!-- Rack ears with screws, and lit/shaded edges, for units 1U and 2U high -->
+          <g id="screw"><circle r="4.2" fill="#0b0c0e"/><circle r="3.4" fill="#aab1bb"/><path d="M-2 -2 2 2M2 -2-2 2" stroke="#3b4048" stroke-width="1.2"/></g>
+          <g id="ears1"><path d="M18.5 1v37M437.5 1v37" stroke="#0c0d10" stroke-opacity=".6"/><use href="#screw" x="9" y="20"/><use href="#screw" x="447" y="20"/></g>
+          <g id="ears2"><path d="M18.5 1v79M437.5 1v79" stroke="#0c0d10" stroke-opacity=".6"/><use href="#screw" x="9" y="16"/><use href="#screw" x="447" y="16"/><use href="#screw" x="9" y="65"/><use href="#screw" x="447" y="65"/></g>
+          <g id="edge1"><path d="M1 39V1h454" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="1.5"/><path d="M0 39h456" stroke="#000" stroke-opacity=".55" stroke-width="2"/></g>
+          <g id="edge2"><path d="M1 81V1h454" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="1.5"/><path d="M0 81h456" stroke="#000" stroke-opacity=".55" stroke-width="2"/></g>
+
+          <!-- RJ45 plug and boot; currentColor is the cable colour -->
+          <g id="plug">
+            <path d="M-6.5 -20h13v16h-13z" fill="#e9eef3" stroke="#59616d"/>
+            <path d="M-4 -19v6M-1.3 -19v6M1.3 -19v6M4 -19v6" stroke="#b58a24" stroke-width="1.3"/>
+            <path d="M-3 -10h6v9h-6z" fill="#b9c2cc" stroke="#7b8490" stroke-width=".8"/>
+            <path d="M-7.5 -5h15l-2 21h-11z" fill="currentColor" stroke="#0b0c0e" stroke-opacity=".55" stroke-width="1.5"/>
+            <path d="M-4.8 0h9.6M-4.5 5h9M-4.2 10h8.4" stroke="#000" stroke-opacity=".3" stroke-width="1.5"/>
+          </g>
+
+          <path id="c-admin" pathLength="100" d="M442 136C442 196 500 160 540 190S572 250 628 250H1600"/>
+          <path id="c-user" pathLength="100" d="M362 136C362 226 490 176 528 232S540 430 632 430H1600"/>
+          <path id="c-mgmt" pathLength="100" d="M282 136C282 256 470 190 512 270S500 612 592 612H1600"/>
+        </defs>
+
+        <!-- Shadow on the wall, then the frame -->
+        <path d="M516 44l26 26v678H46l-26-14z" fill="#d9ab00"/>
+        <path d="M40 726h44v22H40zM452 726h44v22h-44z" fill="#0c0d10"/>
+        <rect x="20" y="18" width="496" height="712" rx="5" fill="#1d2025"/>
+        <path d="M21.5 728V24q0-4.5 4.5-4.5h488" fill="none" stroke="#6a727e" stroke-width="2.5"/>
+        <path d="M514.5 24v702q0 2.5-3 2.5H26" fill="none" stroke="#07080a" stroke-width="3"/>
+        <!-- Vent slots in the top and foot panels -->
+        <path d="M150 38h236M150 711h236" stroke="#07080a" stroke-width="8" stroke-linecap="round" stroke-dasharray="22 15"/>
+        <!-- Inside of the rack, darker than the frame -->
+        <rect x="36" y="58" width="464" height="636" fill="#090a0c"/>
+        <!-- Mounting rails with square holes, seen between units -->
+        <path d="M40 60h20v632H40zM476 60h20v632h-20z" fill="#2f343c"/>
+        <path d="M40.7 60v632M476.7 60v632" stroke="#59616d" stroke-width="1.5"/>
+        <g transform="translate(40 62)"><rect width="20" height="630" fill="url(#p-holes)"/></g>
+        <g transform="translate(476 62)"><rect width="20" height="630" fill="url(#p-holes)"/></g>
+
+        <!-- Brush panel under the switch -->
+        <g transform="translate(40 146)">
+          <rect width="456" height="39" fill="url(#g-dark)"/><use href="#edge1"/><use href="#ears1"/>
+          <rect x="34" y="11" width="388" height="17" rx="8" fill="#0a0b0d"/>
+          <path d="M40 19.5h376" stroke="#363b44" stroke-width="13" stroke-dasharray="1.6 1.8"/>
+        </g>
+        <!-- Vented blank panel at the foot -->
+        <g transform="translate(40 650)">
+          <rect width="456" height="39" fill="url(#g-dark)"/><use href="#edge1"/><use href="#ears1"/>
+          <g transform="translate(36 8)"><rect width="387" height="24" fill="url(#p-vent)"/></g>
+        </g>
+
+        <a class="unit" href="#run-network" aria-label="Layer-3 switch: campus network operations">
+          <g transform="translate(40 62)">
+            <rect width="456" height="81" fill="url(#g-dark)"/><use href="#edge2"/><use href="#ears2"/>
+            <rect x="188" y="12" width="246" height="56" rx="2" fill="#14161a"/>
+            <g transform="translate(192 16)"><rect width="240" height="48" fill="url(#p-ports)"/></g>
+            <g class="tape"><rect x="28" y="24" width="142" height="32" rx="2"/><text x="38" y="47">Layer-3 switch</text></g>
+            <rect class="ring" x="2" y="2" width="452" height="77" rx="2"/>
+          </g>
+        </a>
+
+        <a class="unit" href="#run-security" aria-label="SSL VPN: network security hardening">
+          <g transform="translate(40 188)">
+            <rect width="456" height="39" fill="url(#g-steel)"/><use href="#edge1"/><use href="#ears1"/>
+            <g transform="translate(160 8)"><rect width="126" height="24" fill="url(#p-vent)"/></g>
+            <rect x="300" y="7" width="126" height="26" rx="2" fill="#23262c"/>
+            <g transform="translate(303 8)"><rect width="120" height="24" fill="url(#p-ports)"/></g>
+            <g class="tape"><rect x="28" y="4" width="88" height="31" rx="2"/><text x="38" y="26">SSL VPN</text></g>
+            <rect class="ring" x="2" y="2" width="452" height="35" rx="2"/>
+          </g>
+        </a>
+
+        <a class="unit" href="#run-server" aria-label="ESXi hosts: server and virtualization administration">
+          <g transform="translate(40 230)">
+            <rect width="456" height="81" fill="url(#g-steel)"/><use href="#edge2"/><use href="#ears2"/>
+            <g transform="translate(30 9)"><rect width="153" height="64" fill="url(#p-vent)" opacity=".75"/></g>
+            <g transform="translate(210 9)"><rect x="-3" y="-2" width="226" height="66" fill="#0c0d10"/><rect width="220" height="62" fill="url(#p-sff)"/></g>
+            <g class="tape"><rect x="28" y="24" width="112" height="32" rx="2"/><text x="38" y="47">ESXi hosts</text></g>
+          </g>
+          <g transform="translate(40 314)">
+            <rect width="456" height="81" fill="url(#g-steel)"/><use href="#edge2"/><use href="#ears2"/>
+            <g transform="translate(30 9)"><rect width="153" height="64" fill="url(#p-vent)" opacity=".75"/></g>
+            <g transform="translate(210 9)"><rect x="-3" y="-2" width="226" height="66" fill="#0c0d10"/><rect width="220" height="62" fill="url(#p-sff)"/></g>
+          </g>
+          <rect class="ring" x="42" y="232" width="452" height="161" rx="2"/>
+        </a>
+
+        <a class="unit" href="#run-storage" aria-label="HPE Alletra storage: storage, backup and disaster recovery">
+          <g transform="translate(40 398)">
+            <rect width="456" height="165" fill="url(#g-pale)"/>
+            <path d="M1 165V1h454" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 165h456" stroke="#000" stroke-opacity=".55" stroke-width="2"/>
+            <use href="#ears2"/><use href="#ears2" y="84"/>
+            <g transform="translate(250 15)"><rect width="180" height="16" fill="url(#p-vent)" opacity=".6"/></g>
+            <rect x="21" y="41" width="414" height="120" rx="2" fill="#101216"/>
+            <g transform="translate(24 43)"><rect width="408" height="116" fill="url(#p-carrier)"/></g>
+            <g class="tape"><rect x="28" y="5" width="188" height="32" rx="2"/><text x="38" y="28">HPE Alletra storage</text></g>
+            <rect class="ring" x="2" y="2" width="452" height="161" rx="2"/>
+          </g>
+        </a>
+
+        <a class="unit" href="#run-storage" aria-label="Backup NAS: storage, backup and disaster recovery">
+          <g transform="translate(40 566)">
+            <rect width="456" height="81" fill="url(#g-dark)"/><use href="#edge2"/><use href="#ears2"/>
+            <rect x="203" y="3" width="230" height="74" rx="2" fill="#08090a"/>
+            <g transform="translate(206 5)"><rect width="224" height="70" fill="url(#p-tray)"/></g>
+            <g class="tape"><rect x="28" y="24" width="125" height="32" rx="2"/><text x="38" y="47">Backup NAS</text></g>
+            <rect class="ring" x="2" y="2" width="452" height="77" rx="2"/>
+          </g>
+        </a>
+
+        <g class="cables" aria-hidden="true">
+          <g class="mgmt"><use href="#c-mgmt" class="c-shadow" x="5" y="7"/><use href="#c-mgmt" class="c-edge"/><use href="#c-mgmt" class="c-body"/><use href="#c-mgmt" class="c-light" x="-2" y="-2"/><use href="#c-mgmt" class="c-packet"/><use href="#plug" x="282" y="122"/></g>
+          <g class="user"><use href="#c-user" class="c-shadow" x="5" y="7"/><use href="#c-user" class="c-edge"/><use href="#c-user" class="c-body"/><use href="#c-user" class="c-light" x="-2" y="-2"/><use href="#c-user" class="c-packet"/><use href="#plug" x="362" y="122"/></g>
+          <g class="admin"><use href="#c-admin" class="c-shadow" x="5" y="7"/><use href="#c-admin" class="c-edge"/><use href="#c-admin" class="c-body"/><use href="#c-admin" class="c-light" x="-2" y="-2"/><use href="#c-admin" class="c-packet"/><use href="#plug" x="442" y="122"/></g>
+          <g transform="translate(642 250)"><g class="tag"><rect x="-38" y="-17" width="76" height="34" rx="2"/><path d="M-30 -17v34M30 -17v34"/><text y="7">Admin</text></g></g>
+          <g transform="translate(642 430)"><g class="tag"><rect x="-34" y="-17" width="68" height="34" rx="2"/><path d="M-26 -17v34M26 -17v34"/><text y="7">User</text></g></g>
+          <g transform="translate(642 612)"><g class="tag"><rect x="-66" y="-17" width="132" height="34" rx="2"/><path d="M-58 -17v34M58 -17v34"/><text y="7">Management</text></g></g>
+        </g>
+      </svg>
     </section>
 
-    <!-- Tech ticker -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track" id="ticker-track"></div>
+    <p class="wrap load-error" id="load-error" role="alert" hidden></p>
+    <noscript><p class="wrap load-error">The rest of this page needs JavaScript. My <a href="resume.pdf">resume (PDF)</a> covers my experience.</p></noscript>
+
+    <!-- Filled by script.js from content.json, then shown. -->
+    <div id="content" hidden>
+
+      <section id="work" aria-labelledby="work-h">
+        <div class="wrap"><h2 id="work-h">Selected work</h2></div>
+        <div id="work-list"></div>
+      </section>
+
+      <section class="raised" id="run" aria-labelledby="run-h">
+        <div class="wrap">
+          <h2 id="run-h">What I run</h2>
+          <div id="run-list"></div>
+          <div class="row tools">
+            <h3>Tools and platforms</h3>
+            <dl id="skills-list"></dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" aria-labelledby="experience-h">
+        <div class="wrap">
+          <h2 id="experience-h">Experience</h2>
+          <div id="experience-list"></div>
+        </div>
+      </section>
+
+      <section class="raised" id="projects" aria-labelledby="projects-h">
+        <div class="wrap project-grid" id="projects-list">
+          <h2 id="projects-h">Apps, games and tools I build</h2>
+        </div>
+      </section>
+
+      <section id="education" aria-label="Education, certification and languages">
+        <div class="wrap edu-grid" id="education-list"></div>
+      </section>
+
+      <!-- Hidden until content.json has testimonials.enabled = true and real quotes in items. -->
+      <section class="raised" id="testimonials" aria-labelledby="testimonials-h" hidden>
+        <div class="wrap">
+          <h2 id="testimonials-h">What Colleagues Say</h2>
+          <div class="quotes" id="testimonials-list"></div>
+        </div>
+      </section>
     </div>
 
-    <!-- Current Role -->
-    <section class="section" id="current-role">
-      <div class="container">
-        <h2 class="section-heading" data-split>Current Role</h2>
-        <div class="current-role-header">
-          <p class="current-role-line"><strong id="cr-title"></strong> · <span id="cr-company"></span> <span class="badge badge-accent" id="cr-period"></span></p>
-          <p class="current-role-intro" id="cr-intro" data-words></p>
-        </div>
-        <div class="card-grid" id="cr-areas"></div>
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section class="section section-alt" id="skills">
-      <div class="container">
-        <h2 class="section-heading" data-split>Skills</h2>
-        <div class="card-grid" id="skills-grid"></div>
-      </div>
-      <div class="env-panel" id="cr-environment">
-        <p class="env-label mono container">// PRODUCTION ENVIRONMENT</p>
-        <div class="env-marquee"><div class="env-chips" id="cr-env-chips"></div></div>
-        <div class="env-marquee env-marquee-rev"><div class="env-chips" id="cr-env-chips-2"></div></div>
-      </div>
-    </section>
-
-    <!-- Experience -->
-    <!-- TODO: add real metrics once measured (see "_metricsTodo" in content.json), e.g.
-         number of endpoints/devices supported, switches & APs managed, VMs/hosts administered,
-         backup data volume, ticket volume handled per week/month -->
-    <section class="section" id="experience">
-      <div class="container">
-        <h2 class="section-heading" data-split>Experience</h2>
-        <div class="timeline" id="timeline"><span class="tl-packet" aria-hidden="true"></span></div>
-      </div>
-    </section>
-
-    <!-- Projects / Highlights (sticky stacking cards) -->
-    <section class="section section-alt" id="projects">
-      <div class="container">
-        <h2 class="section-heading" data-split>Projects &amp; Highlights</h2>
-        <div class="stack" id="projects-grid"></div>
-      </div>
-    </section>
-
-    <!-- Mid-page CTA banner -->
-    <section class="cta-banner" id="cta-banner">
-      <div class="cta-marquee" aria-hidden="true">
-        <div class="cta-marquee-track" id="cta-marquee-track"></div>
-      </div>
-      <div class="container cta-banner-inner">
-        <div class="cta-banner-text">
-          <h2>Need someone who keeps critical infrastructure running?</h2>
-          <p>Open to opportunities in network engineering, server administration, and IT infrastructure.</p>
-        </div>
-        <a href="#contact" class="btn btn-primary btn-lg" data-cursor="hello"><span>Get in Touch</span></a>
-      </div>
-    </section>
-
-    <!-- Education & Certifications -->
-    <section class="section" id="education">
-      <div class="container">
-        <h2 class="section-heading" data-split>Education &amp; Certifications</h2>
-        <div class="edu-grid">
-          <div>
-            <h3 class="subheading">Education</h3>
-            <div id="education-list"></div>
-          </div>
-          <div>
-            <h3 class="subheading">Certifications</h3>
-            <div id="cert-list"></div>
-            <h3 class="subheading" style="margin-top:1.5rem;">Languages</h3>
-            <div class="badges" id="lang-list"></div>
-          </div>
+    <!-- Contact. Static fallback; script.js overwrites it from content.json. -->
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <h2 id="contact-h">Need someone to keep critical infrastructure running?</h2>
+        <p class="contact-line" id="contact-line">Open to opportunities in network engineering, server administration, and IT infrastructure.</p>
+        <p><a class="contact-email" id="contact-email" data-email href="mailto:afiq.ahmaddd@gmail.com">afiq.ahmaddd@gmail.com</a></p>
+        <div class="contact-row">
+          <p class="contact-links">
+            <a id="contact-phone" href="tel:+60178489924">+60 17-848 9924</a>
+            <a data-linkedin href="https://www.linkedin.com/in/afiq-danialll" target="_blank" rel="noopener">LinkedIn</a>
+            <a data-github href="https://github.com/afiqdanial-net" target="_blank" rel="noopener">GitHub</a>
+          </p>
+          <p class="actions">
+            <a class="btn btn-solid" data-resume href="resume.pdf" download>Download resume</a>
+            <a class="btn btn-line" data-resume href="resume.pdf" target="_blank" rel="noopener">Open resume in a new tab</a>
+          </p>
         </div>
       </div>
     </section>
-
-    <!-- Additional Projects -->
-    <section class="section section-alt" id="additional-projects">
-      <div class="container">
-        <h2 class="section-heading" data-split>Additional Projects</h2>
-        <div class="card-grid card-grid-2" id="additional-grid"></div>
-      </div>
-    </section>
-
-    <!-- Resume -->
-    <section class="section" id="resume">
-      <div class="container">
-        <h2 class="section-heading" data-split>Resume</h2>
-        <div class="resume-actions">
-          <a href="#" class="btn btn-primary" id="resume-download" download data-cursor="pdf"><span>⬇ Download Resume (PDF)</span></a>
-          <a href="#" class="btn btn-ghost" id="resume-newtab" target="_blank" rel="noopener" data-cursor="open"><span>Open in New Tab</span></a>
-        </div>
-        <div class="resume-viewer">
-          <object id="resume-embed" type="application/pdf" width="100%" height="100%">
-            <p class="resume-fallback">Your browser can't display the PDF inline.
-              <a href="#" id="resume-fallback-link">Download it instead</a>.</p>
-          </object>
-        </div>
-      </div>
-    </section>
-
-    <!-- Testimonials — hidden until real recommendations are collected.
-         To enable: in content.json, set "testimonials" -> "enabled" to true and add real
-         items like { "quote": "...", "name": "Jane Doe", "title": "IT Manager, Hospital X" }.
-         The section un-hides automatically; no HTML changes needed. Do not fabricate quotes. -->
-    <section class="section" id="testimonials" hidden>
-      <div class="container">
-        <h2 class="section-heading centered" id="testimonials-heading">What Colleagues Say</h2>
-        <div class="card-grid" id="testimonials-grid"></div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section section-alt" id="contact">
-      <div class="contact-glow" aria-hidden="true"></div>
-      <div class="container contact-wrap">
-        <h2 class="section-heading centered" data-split>Contact</h2>
-        <p class="contact-status mono"><span class="status-dot"></span> OPEN TO OPPORTUNITIES</p>
-        <p class="contact-headline" data-split>Let's build something reliable.</p>
-        <p class="contact-blurb">Open to opportunities in network engineering, server administration, and IT infrastructure. Drop me a message — I'll get back to you.</p>
-        <div class="contact-cards" id="contact-links"></div>
-        <a href="#" class="btn btn-primary btn-lg btn-hello" id="contact-mailto" data-cursor="send"><span>Say Hello 👋</span></a>
-        <p class="contact-location mono" id="contact-location"></p>
-        <p class="contact-clock mono" id="contact-clock"></p>
-      </div>
-    </section>
-
   </main>
 
   <footer class="site-footer">
-    <div class="footer-giant" id="footer-giant" aria-hidden="true"></div>
-    <div class="container">
-      <p class="mono" id="footer-line"></p>
+    <div class="wrap footer-row">
+      <p>&copy; <span id="footer-year">2026</span> <span id="footer-name">Muhammad Afiq Danial Bin Ahmad</span></p>
+      <p><a href="#top">Back to top</a></p>
     </div>
   </footer>
 
