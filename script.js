@@ -426,6 +426,7 @@ const motionBtn = $("motion-toggle");
 function setStill(on, save) {
   // The page is shorter without the flights: keep the visitor in the same section.
   const t = timeAt(scrollY);
+  endEgg(true);
   root.classList.toggle("still", on);
   motionBtn.setAttribute("aria-pressed", String(on));
   if (save) { try { localStorage.setItem("motion", on ? "reduce" : "full"); } catch (e) {} }
@@ -476,11 +477,57 @@ const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
   if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); }
 }), { rootMargin: "0px 0px -8% 0px" });
 
+/* ---------- Easter egg: type "cat6", or tap the name in the header six times ---------- */
+
+const eggNote = $("egg-note");
+let eggOn = false, eggTimer = 0, typed = "", taps = [];
+
+function endEgg(now = false) {
+  if (!eggOn) return;
+  root.classList.remove("egg");
+  world?.endCats(now);
+  if (now) closeEgg();
+}
+function closeEgg() {
+  eggOn = false;
+  clearTimeout(eggTimer);
+  root.classList.remove("egg");
+  eggNote.textContent = "";
+}
+function playEgg() {
+  if (eggOn) return;
+  eggOn = true;
+  eggNote.textContent = "You found the Cat6. Good for 10 gigabit and a long nap.";
+  // Without 3D or with reduced motion, the note is the whole surprise.
+  if (!world || isStill()) { eggTimer = setTimeout(closeEgg, 6000); return; }
+  setMenu(false);
+  root.classList.add("egg");
+  world.playCats(closeEgg).catch(closeEgg);
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key.length === 1) {
+    typed = (typed + e.key.toLowerCase()).slice(-4);
+    if (typed === "cat6") { typed = ""; playEgg(); return; }
+  }
+  if (["Escape", "Tab", " ", "PageDown", "PageUp", "ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) endEgg();
+});
+for (const type of ["wheel", "touchmove"]) addEventListener(type, () => endEgg(), { passive: true });
+document.querySelector(".brand").addEventListener("click", (e) => {
+  const now = performance.now();
+  taps = [...taps.filter((t) => now - t < 3000), now];
+  if (taps.length < 6) return;
+  taps = []; e.preventDefault(); playEgg();
+});
+console.info("Every network has a stray cable somewhere. This one answers to \"cat6\".");
+
 /* ---------- The 3D world ---------- */
 
 function dropWorld() {
   // No 3D after all: fall back to the plain page, which shows everything.
   const t = timeAt(scrollY);
+  endEgg(true);
   world?.dispose(); world = null;
   root.classList.remove("gl", "ready");
   $("route").hidden = true;
@@ -570,6 +617,8 @@ main().catch((err) => {
   $$(".huge, .wide, .rise").forEach((el) => seen.observe(el));
   onScroll();
   // Fonts, opened details and resized text move the stops.
-  new ResizeObserver(() => { clearTimeout(resizeTimer); resizeTimer = setTimeout(measure, 80); }).observe($("main"));
+  // Its own timer: sharing the window's would cancel the 3D resize and leave the picture stretched.
+  let flowTimer = 0;
+  new ResizeObserver(() => { clearTimeout(flowTimer); flowTimer = setTimeout(measure, 80); }).observe($("main"));
   startWorld(scene);
 });

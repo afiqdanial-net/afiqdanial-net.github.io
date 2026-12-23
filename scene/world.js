@@ -253,6 +253,7 @@ export async function createWorld({ canvas, content, reduced }) {
   /* ---------- State ---------- */
 
   const state = { t: 0, phone, portrait: () => portrait, app: 0, appSpin: 0, reduced };
+  let cats = null;   // the easter egg, once somebody finds it
   let target = 0, dead = false, running = false, last = 0, boot = 0, rush = 0, raf = 0;
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
   const pulses = [{ age: 9, speed: 7 }, { age: 9, speed: 7 }];
@@ -323,6 +324,7 @@ export async function createWorld({ canvas, content, reduced }) {
       parts[i].group.visible = on;
       if (on) parts[i].update(t, dt, state);
     }
+    cats?.update(dt);
     final.uniforms.uRush.value = state.reduced ? 0 : rush;
     final.uniforms.uExposure.value = 1;
     renderer.info.reset();
@@ -402,6 +404,20 @@ export async function createWorld({ canvas, content, reduced }) {
     setT(t) { target = t; },
     jump(t) { target = state.t = t; },
     pointer(x, y) { mouse.x = x; mouse.y = y; },
+    async playCats(done) {
+      if (!cats) {
+        const { createCats } = await import("./cats.js");
+        const made = createCats(camera);
+        camera.add(made.root); scene.add(camera);
+        made.root.visible = true;
+        await renderer.compileAsync(made.root, camera, scene);
+        made.root.visible = false;
+        cats = made;
+      }
+      if (dead || state.reduced) { done(); return; }
+      cats.play(done);
+    },
+    endCats(now) { if (now) cats?.stop(); else cats?.leave(); },
     setReduced(on) { state.reduced = on; if (on) { stop(); still(); } else { start(); } },
     pulse(x, y) {
       // Start the wave where the pointer meets the scene, about as deep as what the camera looks at.
